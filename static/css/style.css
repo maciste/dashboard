@@ -1,0 +1,277 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f5f9;
+    color: #263445;
+}
+
+.header {
+    background: #153b60;
+    color: white;
+    padding: 28px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #c9d9e8;
+}
+
+.header-tag {
+    border: 1px solid #8eabc5;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.container {
+    max-width: 1450px;
+    margin: 30px auto;
+    padding: 0 25px;
+}
+
+.filters {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.filters h2 {
+    margin-bottom: 20px;
+    font-size: 19px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.filter-grid label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.filter-grid select,
+.filter-grid input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d5dce5;
+    border-radius: 6px;
+    background: white;
+}
+
+button {
+    margin-top: 20px;
+    padding: 11px 22px;
+    background: #21669c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #174b75;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.kpi-card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border-left: 5px solid;
+}
+
+.kpi-card span {
+    display: block;
+    font-size: 13px;
+    color: #657487;
+}
+
+.kpi-card strong {
+    display: block;
+    font-size: 30px;
+    margin-top: 12px;
+}
+
+.kpi-card small {
+    display: block;
+    margin-top: 6px;
+    color: #657487;
+}
+
+.blue { border-color: #2685c5; }
+.green { border-color: #15966a; }
+.red { border-color: #d24646; }
+.purple { border-color: #8964be; }
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    min-width: 0;
+    min-height: 340px;
+}
+
+.chart-card h2 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.chart-card canvas {
+    max-height: 270px;
+}
+
+footer {
+    text-align: center;
+    color: #8290a0;
+    padding: 35px;
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .filter-grid,
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .filter-grid,
+    .kpi-grid,
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    border: 1px solid #8eabc5;
+    padding: 9px 15px;
+    border-radius: 6px;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+.table-header span {
+    color: #657487;
+    font-size: 13px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+thead {
+    background: #edf2f7;
+}
+
+th, td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e6ebf0;
+}
+
+th {
+    color: #40546a;
+}
+
+tbody tr:hover {
+    background: #f5f8fb;
+}
+
+.status-ok {
+    color: #15966a;
+    font-weight: bold;
+}
+
+.status-error {
+    color: #d24646;
+    font-weight: bold;
+}
+
+.status-other {
+    color: #8964be;
+    font-weight: bold;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.pagination button {
+    margin-top: 0;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pagination {
+        gap: 8px;
+    }
+}

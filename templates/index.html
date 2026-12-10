@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FSE - Monitoraggio Documenti</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>Fascicolo Sanitario Elettronico</h1>
+        <p>Monitoraggio pubblicazioni documentali</p>
+    </div>
+    <a href="/documenti" class="back-link">
+        Archivio documenti
+    </a>
+</header>
+<main class="container">
+
+    <section class="filters">
+
+        <h2>Filtri di ricerca</h2>
+
+        <div class="filter-grid">
+
+            <div>
+                <label for="azienda">Azienda sanitaria</label>
+                <select id="azienda">
+                    <option value="">Tutte le aziende</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="tipologia">Tipologia documento</label>
+                <select id="tipologia">
+                    <option value="">Tutte le tipologie</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="applicativo">Applicativo</label>
+                <select id="applicativo">
+                    <option value="">Tutti gli applicativi</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="data_inizio">Data iniziale</label>
+                <input type="date" id="data_inizio">
+            </div>
+
+            <div>
+                <label for="data_fine">Data finale</label>
+                <input type="date" id="data_fine">
+            </div>
+
+        </div>
+
+        <button id="resetFiltri">Azzera filtri</button>
+
+    </section>
+
+    <section class="kpi-grid">
+
+        <div class="kpi-card blue">
+            <span>Documenti totali</span>
+            <strong id="totale">-</strong>
+        </div>
+
+        <div class="kpi-card green">
+            <span>Risposte HTTP 2xx</span>
+            <strong id="successi">-</strong>
+            <small id="percentuale"></small>
+        </div>
+
+        <div class="kpi-card red">
+            <span>Errori HTTP 4xx / 5xx</span>
+            <strong id="errori">-</strong>
+        </div>
+
+        <div class="kpi-card purple">
+            <span>Altri status</span>
+            <strong id="altri">-</strong>
+        </div>
+
+    </section>
+
+    <section class="charts-grid">
+
+        <div class="chart-card">
+            <h2>Andamento giornaliero</h2>
+            <canvas id="graficoGiornaliero"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>Documenti per azienda</h2>
+            <canvas id="graficoAziende"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>Documenti per tipologia</h2>
+            <canvas id="graficoTipologie"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>Documenti per applicativo</h2>
+            <canvas id="graficoApplicativi"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>Distribuzione errori HTTP</h2>
+            <canvas id="graficoErrori"></canvas>
+        </div>
+
+    </section>
+
+    <footer>
+        Dashboard di monitoraggio FSE
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static',
+    filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

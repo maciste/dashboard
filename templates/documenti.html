@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Archivio documenti FSE</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>Archivio documenti FSE</h1>
+        <p>Ricerca e consultazione documentale</p>
+    </div>
+
+    <a href="/" class="back-link">
+        Torna alla dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="filters">
+
+        <h2>Ricerca documenti</h2>
+
+        <div class="filter-grid">
+
+            <div>
+                <label for="ricerca">
+                    Identificativo documento
+                </label>
+
+                <input
+                    type="text"
+                    id="ricerca"
+                    placeholder="Inserisci identificativo..."
+                >
+            </div>
+
+            <div>
+                <label for="aziendaDoc">Azienda</label>
+
+                <select id="aziendaDoc">
+                    <option value="">Tutte le aziende</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="statusDoc">Status HTTP</label>
+
+                <select id="statusDoc">
+                    <option value="">Tutti gli status</option>
+                    <option value="200">200</option>
+                    <option value="201">201</option>
+                    <option value="400">400</option>
+                    <option value="401">401</option>
+                    <option value="403">403</option>
+                    <option value="404">404</option>
+                    <option value="500">500</option>
+                    <option value="502">502</option>
+                    <option value="503">503</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="tipologiaDoc">Tipologia</label>
+
+                <select id="tipologiaDoc">
+                    <option value="">Tutte le tipologie</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button id="cerca">
+            Cerca documenti
+        </button>
+
+        <button id="reset">
+            Azzera
+        </button>
+
+    </section>
+
+    <section class="filters">
+
+        <div class="table-header">
+            <h2>Risultati</h2>
+            <span id="totaleDocumenti">Caricamento...</span>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Identificativo</th>
+                        <th>Data creazione</th>
+                        <th>Azienda</th>
+                        <th>Tipologia</th>
+                        <th>Status HTTP</th>
+                        <th>Applicativo</th>
+                        <th>Fornitore</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabellaDocumenti">
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="pagination">
+
+            <button id="precedente">
+                Precedente
+            </button>
+
+            <span id="paginaCorrente">Pagina 1</span>
+
+            <button id="successiva">
+                Successiva
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static',
+    filename='js/documenti.js') }}"></script>
+
+</body>
+</html>
